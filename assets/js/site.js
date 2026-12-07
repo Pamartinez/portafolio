@@ -9,10 +9,10 @@ const ANDROID_APPS_URL = "https://pamartinez.github.io/solo-gallery/";
 const GITHUB_URL = "https://github.com/Pamartinez";
 
 const NAV = [
-  { key: "home", label: "Home", href: "index.html" },
-  { key: "projects", label: "Projects", href: "index.html#projects" },
-  { key: "about", label: "About", href: "about.html" },
-  { key: "contact", label: "Contact", href: "contact.html" },
+  { key: "home", label: "Home", href: "./" },
+  { key: "projects", label: "Projects", href: "./#projects" },
+  { key: "about", label: "About", href: "about" },
+  { key: "contact", label: "Contact", href: "contact" },
 ];
 
 const ICONS = {
@@ -33,7 +33,7 @@ class SiteHeader extends HTMLElement {
       <a class="skip-link" href="#main">Skip to content</a>
       <header class="site-header">
         <div class="container">
-          <a class="brand" href="${root}index.html"><span class="brand-mark">PM</span>Pablo Martinez</a>
+          <a class="brand" href="${root}./"><span class="brand-mark">PM</span>Pablo Martinez</a>
           <button class="icon-button menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">${ICONS.menu}</button>
           <nav class="nav" id="site-nav" aria-label="Main">
             ${NAV.map((item) => navLink(item, root, current)).join("")}
