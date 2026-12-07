@@ -8,6 +8,8 @@
   --text-faint: #6b7684;
   --accent: #1f6feb;
   --accent-soft: #e8f0fe;
+  --glow: rgba(31, 111, 235, .13);
+  --grid: rgba(15, 23, 32, .05);
   --code-bg: #0f1419;
   --code-text: #e6edf3;
   --shadow: 0 1px 2px rgba(15, 23, 32, .05), 0 8px 24px rgba(15, 23, 32, .06);
@@ -28,6 +30,8 @@
   --text-faint: #8b949e;
   --accent: #4c9aff;
   --accent-soft: #14233a;
+  --glow: rgba(76, 154, 255, .18);
+  --grid: rgba(255, 255, 255, .04);
   --code-bg: #0a0d12;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
   color-scheme: dark;
@@ -81,7 +85,7 @@ p { margin: 0 0 1em; }
 }
 .nav { display: flex; align-items: center; gap: .25rem; margin-left: auto; }
 .nav a {
-  color: var(--text-soft); font-size: .95rem; font-weight: 500;
+  color: var(--text-soft); font-size: .95rem; font-weight: 500; transition: color .15s, background .15s;
   padding: .45rem .75rem; border-radius: 8px;
 }
 .nav a:hover { color: var(--text); background: var(--bg-soft); text-decoration: none; }
@@ -89,10 +93,11 @@ p { margin: 0 0 1em; }
 .nav .external::after { content: " \2197"; font-size: .8em; }
 
 .icon-button {
-  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 9px;
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px;
   border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); cursor: pointer;
 }
-.icon-button:hover { color: var(--text); }
+.icon-button { transition: color .15s, border-color .15s; }
+.icon-button:hover { color: var(--text); border-color: var(--text-faint); }
 .icon-button svg { width: 18px; height: 18px; }
 .theme-toggle .sun { display: none; }
 :root[data-theme="dark"] .theme-toggle .sun { display: block; }
@@ -118,23 +123,35 @@ section { padding: 5rem 0; }
 .section-head p { color: var(--text-soft); }
 
 /* Hero */
-.hero { padding: 6rem 0 5rem; }
-.hero h1 span { color: var(--text-faint); }
+.hero { position: relative; padding: 6.5rem 0 5rem; isolation: isolate; overflow: hidden; }
+.hero::before, .project-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40rem 22rem at 80% 0%, var(--glow), transparent 70%),
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 40px 40px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+  mask-image: linear-gradient(to bottom, #000 40%, transparent);
+}
+.hero h1 span { background: linear-gradient(90deg, var(--text-faint), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 
 .button {
   display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.2rem; border-radius: 10px;
-  font-weight: 600; font-size: .95rem; border: 1px solid transparent; cursor: pointer;
+  min-height: 44px; font-weight: 600; font-size: .95rem; border: 1px solid transparent; cursor: pointer;
+  transition: transform .15s ease, opacity .15s ease, border-color .15s ease, box-shadow .15s ease;
 }
+.button:active { transform: scale(.98); }
 .button:hover { text-decoration: none; }
 .button-primary { background: var(--text); color: var(--bg); }
-.button-primary:hover { opacity: .9; }
+.button-primary:hover { opacity: .92; box-shadow: var(--shadow); }
 .button-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
 .button-secondary:hover { border-color: var(--text-faint); }
 
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 3.5rem; }
 .stat { padding: 1.1rem 1.25rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
-.stat strong { display: block; font-size: 1.6rem; letter-spacing: -0.02em; }
+.stat strong { display: block; font-size: 1.6rem; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stat { box-shadow: 0 1px 2px rgba(15, 23, 32, .03); }
 .stat span { font-size: .9rem; color: var(--text-faint); }
 
 /* Project cards */
@@ -144,11 +161,12 @@ section { padding: 5rem 0; }
   background: var(--surface); border: 1px solid var(--border); color: var(--text);
   transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
 }
-.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--text-faint); text-decoration: none; }
-.card img { width: 52px; height: 52px; border-radius: 12px; }
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); text-decoration: none; }
+.card img { width: 52px; height: 52px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, .12); }
 .card h3 { margin: 0; overflow-wrap: anywhere; font-size: 1.05rem; }
 .card p { color: var(--text-soft); font-size: .95rem; margin: 0; flex: 1; }
-.card .more { font-size: .9rem; font-weight: 600; color: var(--accent); }
+.card .more { font-size: .9rem; font-weight: 600; color: var(--accent); transition: transform .2s ease; }
+.card:hover .more { transform: translateX(4px); }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
 .tags li {
   font-size: .75rem; font-weight: 600; padding: .2rem .55rem; border-radius: 999px;
@@ -193,7 +211,7 @@ th { font-weight: 650; background: var(--bg-soft); color: var(--text-soft); font
 tr:last-child td { border-bottom: 0; }
 
 /* Project page header */
-.project-hero { padding: 4.5rem 0 3.5rem; }
+.project-hero { position: relative; padding: 4.5rem 0 3.5rem; isolation: isolate; overflow: hidden; }
 .project-hero .title { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1rem; }
 .project-hero .title img { width: 76px; height: 76px; border-radius: 18px; flex: none; }
 .project-hero h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); word-break: break-word; }
@@ -237,5 +255,6 @@ a.contact-item:hover { border-color: var(--text-faint); text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .card { transition: none; }
-  .card:hover { transform: none; }
+  .card:hover, .card:hover .more, .button:active { transform: none; }
+  .card .more, .button { transition: none; }
 }
