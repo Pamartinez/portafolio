@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AppSettingsConfigurator · Pablo Martinez</title>
+  <meta name="description" content="AppSettingsConfigurator: load the right layered JSON settings for each environment, AWS account and region with one line of code.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site.js"></script>
+</head>
+<body>
+  <site-header current="projects" root="../"></site-header>
+
+  <main id="main">
+    <section class="project-hero">
+      <div class="container">
+        <p class="breadcrumb"><a href="../index.html#projects">Projects</a> / AppSettingsConfigurator</p>
+        <div class="title">
+          <img src="../assets/img/app-settings-configurator.svg" alt="" width="76" height="76">
+          <h1>AppSettingsConfigurator</h1>
+        </div>
+        <p class="lead">Put your settings in a few small JSON files, and the library loads the right ones for where the app is running: Development or Production, which AWS account, which region.</p>
+        <ul class="tags meta"><li>.NET Framework 4.6.1+</li><li>.NET 8 · 9 · 10</li><li>Microsoft.Extensions.Configuration</li><li>MIT</li></ul>
+        <div class="code-block install">
+          <div class="code-title">Install <button class="copy" type="button">Copy</button></div>
+          <pre>dotnet add package AppSettingsConfigurator --prerelease</pre>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://www.nuget.org/packages/AppSettingsConfigurator" target="_blank" rel="noopener">View on NuGet ↗</a>
+          <a class="button button-secondary" href="https://github.com/Pamartinez/AppSettingsConfigurator" target="_blank" rel="noopener">Source on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-soft">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Why</p>
+          <h2>Name the files, skip the plumbing</h2>
+          <p class="lead">Without it, every app writes its own "which file do I load?" code. With it, you name files by environment, account and region, and each deployment gets the right values automatically.</p>
+        </div>
+        <ul class="feature-list">
+          <li><strong>Layered overrides.</strong> Each file holds only what's different; later files win.</li>
+          <li><strong>Environment, account and region.</strong> Passed in code or found from environment variables.</li>
+          <li><strong>Missing files are fine.</strong> Only <code>appsettings.json</code> is required; the rest are skipped if absent.</li>
+          <li><strong>Works everywhere.</strong> ASP.NET Core, worker services, console apps and .NET Framework.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Quick start</p>
+          <h2>One line in Program.cs</h2>
+        </div>
+        <div class="split">
+          <div class="code-block">
+            <div class="code-title">Program.cs <button class="copy" type="button">Copy</button></div>
+            <pre>using AppSettingsConfigurator;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Configuration.AddApplicationSettings(
+    builder.Environment,
+    o =&gt; o.AddEnvironmentVariables = false);
+
+var app = builder.Build();</pre>
+          </div>
+          <div class="code-block">
+            <div class="code-title">Settings folder</div>
+            <pre>Settings/
+├── appsettings.json                      base, required
+├── appsettings.Development.json
+├── appsettings.Production.json           only what differs
+└── appsettings.Production.us-east-1.json region tweak</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Load order</p>
+          <h2>Which files get loaded</h2>
+          <p>From top to bottom. When the same setting appears twice, the lower file wins.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>File</th><th>Loaded when</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><code>appsettings.json</code></td><td>Always (must exist)</td></tr>
+              <tr><td>2</td><td><code>appsettings.common.json</code></td><td>Always</td></tr>
+              <tr><td>3–5</td><td><code>appsettings.{account}.json</code>, <code>.{region}.json</code>, <code>.{account}.{region}.json</code></td><td>Account and/or region is set</td></tr>
+              <tr><td>6–9</td><td><code>appsettings.{environment}.json</code> and its account / region combinations</td><td>Environment is set</td></tr>
+              <tr><td>10</td><td>Your extra override files</td><td>If you list any</td></tr>
+              <tr><td>11</td><td>Environment variables</td><td>Always, unless turned off</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2>Full documentation on GitHub</h2>
+        <p class="lead">Examples for every kind of app, all options and a troubleshooting guide are in the README.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/Pamartinez/AppSettingsConfigurator#readme" target="_blank" rel="noopener">Read the docs ↗</a>
+          <a class="button button-secondary" href="../index.html#projects">All projects</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <site-footer root="../"></site-footer>
+</body>
+</html>
