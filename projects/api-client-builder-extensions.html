@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ApiClientBuilderExtensions · Pablo Martinez</title>
-  <meta name="description" content="ApiClientBuilderExtensions: configure a resilient HttpClient from appsettings with retry, circuit breaker, concurrency limit and timeouts on Polly v8.">
+  <meta name="description" content="ApiClientBuilderExtensions: configure a resilient HttpClient from appsettings with every Polly v8 retry, circuit breaker, concurrency limit and timeout option, with shared defaults.">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/site.css">
   <script src="../assets/js/site.js"></script>
@@ -21,10 +21,10 @@
           <h1>ApiClientBuilderExtensions</h1>
         </div>
         <p class="lead">Configure an <code>HttpClient</code> from <code>IConfiguration</code>: base URL, timeout, and a Polly v8 resilience pipeline with retry, circuit breaker, concurrency limiter and per-try timeout. All of it from appsettings, in one call.</p>
-        <ul class="tags meta"><li>.NET 8 · 9 · 10</li><li>Polly v8</li><li>Microsoft.Extensions.Http.Resilience</li><li>MIT</li></ul>
+        <ul class="tags meta"><li>v2.0 beta</li><li>.NET 8 · 9 · 10</li><li>Polly v8</li><li>Microsoft.Extensions.Http.Resilience</li><li>MIT</li></ul>
         <div class="code-block install">
           <div class="code-title">Install <button class="copy" type="button">Copy</button></div>
-          <pre>dotnet add package ApiClientBuilderExtensions</pre>
+          <pre>dotnet add package ApiClientBuilderExtensions --prerelease</pre>
         </div>
         <div class="hero-actions">
           <a class="button button-primary" href="https://www.nuget.org/packages/ApiClientBuilderExtensions" target="_blank" rel="noopener">View on NuGet ↗</a>
@@ -41,10 +41,12 @@
           <p class="lead">Every service that calls another service needs retries, a circuit breaker and timeouts. This library turns that into settings, so each client is configured the same way and tuned without code changes.</p>
         </div>
         <ul class="feature-list">
-          <li><strong>Retry with backoff.</strong> Exponential delay, and the server's <code>Retry-After</code> header is honoured when present.</li>
+          <li><strong>Every Polly option from JSON.</strong> Each strategy is its own object using Polly's own option names, with Polly's defaults for anything left out.</li>
+          <li><strong>Shared settings.</strong> Set resilience once for every client; each client overrides only the values it changes, or turns a strategy off with <code>"Enabled": false</code>.</li>
+          <li><strong>Retry with backoff.</strong> Constant, linear or exponential delay with jitter, and the server's <code>Retry-After</code> header is honoured when present.</li>
           <li><strong>Circuit breaker.</strong> Fails fast while a service is down, and can be switched off at runtime with a toggle.</li>
           <li><strong>Concurrency limit and queue.</strong> Caps parallel calls so one slow dependency can't exhaust the app.</li>
-          <li><strong>Validated at startup.</strong> A bad setting fails at startup with the setting's name, not at 3 a.m.</li>
+          <li><strong>Validated at startup.</strong> A bad setting fails at startup with its full path, such as <code>OrdersApi:Resilience:Retry</code>, not at 3 a.m.</li>
           <li><strong>Metrics built in.</strong> Retry, timeout and circuit events through <code>System.Diagnostics.Metrics</code>, ready for OpenTelemetry.</li>
         </ul>
       </div>
@@ -59,7 +61,11 @@
         <div class="split">
           <div class="code-block">
             <div class="code-title">Program.cs <button class="copy" type="button">Copy</button></div>
-            <pre>services.AddApiClient&lt;IOrdersClient, OrdersClient&gt;(
+            <pre>// Optional: settings shared by every client
+services.AddApiClientDefaults(
+    configuration.GetSection("Resilience"));
+
+services.AddApiClient&lt;IOrdersClient, OrdersClient&gt;(
     configuration.GetSection("OrdersApi"),
     http =&gt; http.DefaultRequestHeaders.Accept.Add(
         new("application/json")));
@@ -70,19 +76,32 @@ services.AddApiClientMetrics();</pre>
           <div class="code-block">
             <div class="code-title">appsettings.json <button class="copy" type="button">Copy</button></div>
             <pre>{
+  "Resilience": {
+    "Retry": {
+      "MaxRetryAttempts": 3,
+      "Delay": "00:00:01"
+    },
+    "CircuitBreaker": {
+      "FailureRatio": 0.5,
+      "BreakDuration": "00:00:30"
+    }
+  },
   "OrdersApi": {
     "Client": {
       "BaseUrl": "https://orders.example.com/",
       "Timeout": "00:00:30"
     },
-    "ClientPolicy": {
-      "MaxRetries": 3,
-      "InitialRetryDelay": "00:00:01",
-      "ExceptionsAllowedBeforeBreaking": 5,
-      "Timeout": "00:00:05",
-      "MaxParallelization": 20,
-      "MaxQueuingActions": 50,
-      "MetricsPrefix": "OrdersApi"
+    "Resilience": {
+      "MetricsPrefix": "OrdersApi",
+      "Retry": {
+        "MaxRetryAttempts": 5,
+        "BackoffType": "Exponential"
+      },
+      "Timeout": { "Timeout": "00:00:05" },
+      "ConcurrencyLimiter": {
+        "PermitLimit": 20,
+        "QueueLimit": 50
+      }
     }
   }
 }</pre>
@@ -96,7 +115,8 @@ services.AddApiClientMetrics();</pre>
         <div class="section-head">
           <p class="eyebrow">Settings</p>
           <h2>What each setting does</h2>
-          <p>The pipeline runs outermost first: retry, circuit breaker, concurrency limiter, per-try timeout.</p>
+          <p>Each object turns its strategy on; a missing object leaves it off. The pipeline runs outermost first: retry, circuit breaker, concurrency limiter, per-try timeout.</p>
+          <p>Upgrading from 1.x? Version 2.0 replaces the <code>ClientPolicy</code> section with <code>Resilience</code>. See <a href="https://github.com/Pamartinez/ApiClientBuilderExtensions#breaking-changes-from-1x" target="_blank" rel="noopener">Breaking changes from 1.x</a>.</p>
         </div>
         <div class="table-wrap">
           <table>
@@ -104,12 +124,12 @@ services.AddApiClientMetrics();</pre>
             <tbody>
               <tr><td><code>Client:BaseUrl</code></td><td>The client's base address. Must be an absolute URL.</td></tr>
               <tr><td><code>Client:Timeout</code></td><td>Overall timeout for one call, covering all its retries.</td></tr>
-              <tr><td><code>ClientPolicy:InitialRetryDelay</code></td><td>Turns on retry and the circuit breaker. First retry delay, doubled for each later retry; also the break duration.</td></tr>
-              <tr><td><code>ClientPolicy:MaxRetries</code></td><td>Retries after a rate-limited response, an open circuit or a per-try timeout.</td></tr>
-              <tr><td><code>ClientPolicy:ExceptionsAllowedBeforeBreaking</code></td><td>Failures before the circuit opens.</td></tr>
-              <tr><td><code>ClientPolicy:Timeout</code></td><td>Timeout for each single try.</td></tr>
-              <tr><td><code>ClientPolicy:MaxParallelization</code> / <code>MaxQueuingActions</code></td><td>Concurrency limit and queue size. Calls past both are rejected.</td></tr>
-              <tr><td><code>ClientPolicy:MetricsPrefix</code></td><td>Turns on events and metrics for this client.</td></tr>
+              <tr><td><code>Resilience:Retry</code></td><td>Retries after a rate-limited response, an open circuit or a per-try timeout. <code>MaxRetryAttempts</code>, <code>Delay</code>, <code>BackoffType</code>, <code>UseJitter</code>, <code>MaxDelay</code>.</td></tr>
+              <tr><td><code>Resilience:CircuitBreaker</code></td><td>Fails fast once too many calls fail. <code>FailureRatio</code>, <code>MinimumThroughput</code>, <code>SamplingDuration</code>, <code>BreakDuration</code>.</td></tr>
+              <tr><td><code>Resilience:Timeout</code></td><td>Timeout for each single try. <code>Timeout</code>.</td></tr>
+              <tr><td><code>Resilience:ConcurrencyLimiter</code></td><td>Concurrency limit and queue size; calls past both are rejected. <code>PermitLimit</code>, <code>QueueLimit</code>.</td></tr>
+              <tr><td><code>Resilience:MetricsPrefix</code></td><td>Turns on events and metrics for this client.</td></tr>
+              <tr><td><code>"Enabled": false</code></td><td>In any strategy object, turns that strategy off, including one set in the shared settings.</td></tr>
             </tbody>
           </table>
         </div>
@@ -119,7 +139,7 @@ services.AddApiClientMetrics();</pre>
     <section class="cta">
       <div class="container">
         <h2>Full documentation on GitHub</h2>
-        <p class="lead">Metrics, response logging, the circuit breaker toggle and every option are covered in the README.</p>
+        <p class="lead">Shared settings, metrics, response logging, the circuit breaker toggle, every option and the 1.x migration are covered in the README.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="https://github.com/Pamartinez/ApiClientBuilderExtensions#readme" target="_blank" rel="noopener">Read the docs ↗</a>
           <a class="button button-secondary" href=".././#projects">All projects</a>
