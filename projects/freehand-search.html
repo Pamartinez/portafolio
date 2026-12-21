@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freehand Search · Pablo Martinez</title>
+  <meta name="description" content="Freehand Search: draw a loop on a Google or Leaflet map and get only the places inside it, with every stage of the spatial search laid out.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site.js"></script>
+</head>
+<body>
+  <site-header current="projects" root="../"></site-header>
+
+  <main id="main">
+    <section class="project-hero">
+      <div class="container">
+        <p class="breadcrumb"><a href=".././#projects">Projects</a> / Freehand Search</p>
+        <div class="title">
+          <img src="../assets/img/freehand-search.svg" alt="" width="76" height="76">
+          <h1>Freehand Search</h1>
+        </div>
+        <p class="lead">Draw a loop on a Google or Leaflet map and get only the places inside it. The page shows every stage of the spatial search under the map. It searches with a .NET 10 API, or in the browser with JSTS when there is none.</p>
+        <ul class="tags meta"><li>.NET 10</li><li>Stencil</li><li>Google Maps</li><li>Spatial</li></ul>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://pamartinez.github.io/Freehand-Drawing-using-Google-Map-and-Spatial-Search/" target="_blank" rel="noopener">Live demo ↗</a>
+          <a class="button button-secondary" href="https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search" target="_blank" rel="noopener">Source on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-soft">
+      <div class="container">
+        <div class="split">
+          <div>
+            <p class="eyebrow">Why</p>
+            <h2>Search by the shape you have in mind</h2>
+            <p class="lead">A buyer looking for a home thinks in shapes on a map: this neighbourhood, but not that highway. A radius or a rectangle never matches. A freehand shape does, once the awkward cases are handled.</p>
+          </div>
+          <ul class="feature-list">
+            <li><strong>Freehand drawing</strong> with mouse, touch or pen, using pointer events.</li>
+            <li><strong>Self-crossing strokes are repaired</strong> instead of rejected.</li>
+            <li><strong>Pipeline panel.</strong> Shows the real shape at each stage, with counts and timings.</li>
+            <li><strong>Two search paths behind one page.</strong> It asks the API first and falls back to the browser if nothing answers.</li>
+            <li><strong>Two maps.</strong> Google Maps when a key is set, otherwise Leaflet and OpenStreetMap.</li>
+            <li><strong>Watch it draw.</strong> A scripted run of the whole flow, which respects reduced motion.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">The problem</p>
+          <h2>Why freehand shapes are hard</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>What goes wrong</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>The search returns nearly everything</td><td>SQL geography reads a ring by its winding. Draw clockwise and the database may treat the inside as the whole earth except your shape.</td></tr>
+              <tr><td>The query throws on some strokes</td><td>A stroke that crosses itself is not a valid polygon.</td></tr>
+              <tr><td>It breaks on a comma-decimal machine</td><td>Building the shape as text with the machine's culture writes <code>-97,89</code> instead of <code>-97.89</code>.</td></tr>
+              <tr><td>Touch devices scroll instead of drawing</td><td>The browser takes the gesture before the map sees it.</td></tr>
+              <tr><td>The page cannot run C#</td><td>A static host such as GitHub Pages has no server code.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2>Five stages, shown on the page</h2>
+        </div>
+        <div class="split">
+          <ol class="feature-list">
+            <li><strong>Capture</strong> the stroke as points and close it into a ring.</li>
+            <li><strong>Check the direction.</strong> A ring wound the wrong way is flipped.</li>
+            <li><strong>Make it valid.</strong> A self-crossing stroke is split into simple pieces.</li>
+            <li><strong>Bounding box.</strong> Listings outside the shape's rectangle are dropped first, which is cheap.</li>
+            <li><strong>Inside test.</strong> The remaining listings are tested against the shape.</li>
+          </ol>
+          <div>
+            <p class="lead">The C# API runs these stages with SQL Server geography on Windows, or NetTopologySuite anywhere else. With no API, as on GitHub Pages, the page runs the same stages in the browser with <a href="https://github.com/bjornharrtell/jsts" target="_blank" rel="noopener">JSTS</a>.</p>
+            <p>The README reports the browser pipeline returned the same listings as the C# server on 50 test shapes, including bow-ties. The 200 listings in the demo are made-up sample data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Timeline</p>
+          <h2>How it came together</h2>
+          <p>Dates come from the commits and release tags in each repository.</p>
+        </div>
+        <ol class="timeline">
+          <li>
+            <span class="when">2026-12-19</span>
+            <h3>First version</h3>
+            <p>A static Leaflet site for GitHub Pages, a .NET 10 search API with SQL geography and NetTopologySuite engines, tests and CI.</p>
+          </li>
+          <li>
+            <span class="when">2026-12-19</span>
+            <h3>Pipeline panel and JSTS</h3>
+            <p>Adds the panel that shows each stage and an in-browser search with JSTS, with tests comparing it to plain ray-casting.</p>
+          </li>
+          <li>
+            <span class="when">2026-12-19</span>
+            <h3>Article and README</h3>
+            <p>The write-up is rewritten around the real code, and the README gets an architecture diagram.</p>
+          </li>
+          <li>
+            <span class="when">2026-12-20</span>
+            <h3>Rebuilt with Stencil</h3>
+            <p>The front end becomes Stencil components, with Google Maps by default, Leaflet as fallback and touch drawing through pointer events.</p>
+          </li>
+          <li>
+            <span class="when">2026-12-20</span>
+            <h3>Article page</h3>
+            <p>The article gets its own page with the same menu and footer.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="ai" class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How AI was involved</p>
+          <h2>Built with AI, steered by me</h2>
+          <p>I started from an older article and rebuilt it. AI helped on the parts where the old code didn't fit.</p>
+        </div>
+        <div class="split">
+          <div>
+            <h3>What AI did</h3>
+            <ul class="feature-list">
+              <li>Claude Sonnet 5.5 rebuilt the front end as Stencil components, with Google Maps by default and touch drawing.</li>
+              <li>It also changed how the API loads its data so CI does not need a built site.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What I did</h3>
+            <ul class="feature-list">
+              <li>Chose to start from the Code Project article "Freehand Drawing using Google Map and Spatial Search", and moved the server from .NET Framework to .NET 10.</li>
+              <li>Designed two search paths behind one page, and checked they agree: every C# test runs on both engines, and the browser tests compare JSTS with ray-casting.</li>
+              <li>Wrote down the limits honestly in the README, such as sample data only and shapes crossing the 180th meridian.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note">In the Git history, 2 of 8 commits list Claude Sonnet 5.5 as co-author: the Stencil rebuild and the API data change. The other commits carry no note either way.</p>
+      </div>
+    </section>
+
+    <section id="source">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Source code</p>
+          <h2>Read the code</h2>
+          <p>A .NET API and a browser pipeline that do the same job, plus tests that keep them in agreement.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Where</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search/blob/main/src/FreehandDrawing.Api/Services/SearchService.cs" target="_blank" rel="noopener"><code>src/FreehandDrawing.Api/Services/SearchService.cs</code></a></td><td>The search: bounding box first, then the inside test.</td></tr>
+              <tr><td><a href="https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search/tree/main/src/FreehandDrawing.Api/Spatial/" target="_blank" rel="noopener"><code>src/FreehandDrawing.Api/Spatial/</code></a></td><td>The two spatial engines, SQL geography and NetTopologySuite, behind one interface.</td></tr>
+              <tr><td><a href="https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search/blob/main/site/src/lib/pipeline.js" target="_blank" rel="noopener"><code>site/src/lib/pipeline.js</code></a></td><td>The browser pipeline built on JSTS.</td></tr>
+              <tr><td><a href="https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search/blob/main/site/src/lib/map-drawing.js" target="_blank" rel="noopener"><code>site/src/lib/map-drawing.js</code></a></td><td>Freehand drawing with pointer events.</td></tr>
+              <tr><td><a href="https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search/tree/main/site/src/components/" target="_blank" rel="noopener"><code>site/src/components/</code></a></td><td>The Stencil components for the page.</td></tr>
+              <tr><td><a href="https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search/tree/main/tests/" target="_blank" rel="noopener"><code>tests/</code></a></td><td>C# tests that run on both engines, and node tests for the browser pipeline.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="split snippets">
+          <div class="code-block">
+            <div class="code-title">SearchService.cs <button class="copy" type="button">Copy</button></div>
+            <pre>public IReadOnlyList&lt;Location&gt; ApplyMapPolygon(ApiGeographyInformation @params)
+{
+    var area = ValidatePolygonIntersects(@params);
+    var polygon = engine.BuildMatcher(area);
+
+    var (minLat, minLng, maxLat, maxLng) = BoundsOf(@params);
+
+    return store.All
+        .Where(c =&gt; c.Latitude &gt;= minLat &amp;&amp; c.Latitude &lt;= maxLat &amp;&amp;
+                    c.Longitude &gt;= minLng &amp;&amp; c.Longitude &lt;= maxLng)
+        .Where(c =&gt; polygon.Intersects((double)c.Latitude, (double)c.Longitude))
+        .ToList();
+}</pre>
+          </div>
+          <div class="code-block">
+            <div class="code-title">site/src/lib/pipeline.js <button class="copy" type="button">Copy</button></div>
+            <pre>const { jsts } = globalThis;
+const gf = new jsts.geom.GeometryFactory();
+const coords = ring.map(([x, y]) =&gt; new jsts.geom.Coordinate(x, y));
+const asPolygon = () =&gt; gf.createPolygon(gf.createLinearRing(coords));
+const wasValid = new jsts.operation.valid.IsValidOp(asPolygon()).isValid();
+
+const line = gf.createLineString(coords);
+const noded = line.union(line.getStartPoint());
+const polygonizer = new jsts.operation.polygonize.Polygonizer();
+polygonizer.add(noded);
+const pieces = polygonizer.getPolygons().toArray();
+return { wasValid, pieces, shape: gf.createMultiPolygon(pieces) };</pre>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search" target="_blank" rel="noopener">Source on GitHub ↗</a>
+          <a class="button button-secondary" href=".././#projects">All projects</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-soft cta">
+      <div class="container">
+        <h2>Draw a shape</h2>
+        <p class="lead">Try the live demo and watch the pipeline panel as you draw.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://pamartinez.github.io/Freehand-Drawing-using-Google-Map-and-Spatial-Search/" target="_blank" rel="noopener">Live demo ↗</a>
+          <a class="button button-secondary" href=".././#projects">All projects</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <site-footer root="../"></site-footer>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solo Gallery · Pablo Martinez</title>
+  <meta name="description" content="Solo Gallery: Solo Photos and Solo Videos, private, offline Android galleries that each show just one kind of media.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site.js"></script>
+</head>
+<body>
+  <site-header current="projects" root="../"></site-header>
+
+  <main id="main">
+    <section class="project-hero">
+      <div class="container">
+        <p class="breadcrumb"><a href=".././#projects">Projects</a> / Solo Gallery</p>
+        <div class="title">
+          <img src="../assets/img/solo-gallery.svg" alt="" width="76" height="76">
+          <h1>Solo Gallery</h1>
+        </div>
+        <p class="lead">Solo Photos and Solo Videos are two Android galleries that each show just one kind of media. They are fast, private and work completely offline, with no accounts, ads or analytics.</p>
+        <ul class="tags meta"><li>Android 12+</li><li>Kotlin</li><li>Jetpack Compose</li><li>Offline</li></ul>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://pamartinez.github.io/solo-gallery/" target="_blank" rel="noopener">Visit the website ↗</a>
+          <a class="button button-secondary" href="https://github.com/Pamartinez/solo-gallery" target="_blank" rel="noopener">Website source on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-soft">
+      <div class="container">
+        <div class="split">
+          <div>
+            <p class="eyebrow">Why</p>
+            <h2>One gallery. One kind of media.</h2>
+            <p class="lead">Most galleries mix photos, videos and screenshots in a single stream. Solo Photos shows only images and Solo Videos only videos, so each one can be quick and simple.</p>
+          </div>
+          <ul class="feature-list">
+            <li><strong>Private and offline.</strong> No accounts, ads or analytics, and everything works without a connection.</li>
+            <li><strong>Albums your way.</strong> Grid and list views, nested groups with a preview tile, independent sorting per view, and drag-to-reorder with a custom order.</li>
+            <li><strong>Safe file handling.</strong> Copy, move, rename and delete, with a Skip, Replace or Rename choice when names collide, and a progress dialog you can cancel.</li>
+            <li><strong>More than internal storage.</strong> Hide folders, browse USB drives, and back up or restore your settings, groups and custom order.</li>
+            <li><strong>A fast viewer.</strong> A zoomable image carousel in Solo Photos, and an instant video player with cached thumbnails and previews in Solo Videos.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Under the hood</p>
+          <h2>Two apps, one shared core</h2>
+          <p>The two apps are thin layers over a shared module. Anything both need lives there, so they behave the same except for the media type.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Part</th><th>Details</th></tr></thead>
+            <tbody>
+              <tr><td>Solo Photos</td><td>Images only. Albums, groups, search and a zoomable carousel viewer.</td></tr>
+              <tr><td>Solo Videos</td><td>Videos only. Instant player, cached thumbnails and short previews.</td></tr>
+              <tr><td>Shared module</td><td>Models, sorting, custom order, copy and move, backup, USB access and the shared Compose screens and dialogs.</td></tr>
+              <tr><td>Transfer app</td><td>A third app, not published, that uploads device media to Dropbox in bulk or automatically.</td></tr>
+              <tr><td>Platform</td><td>Android 12 and newer (min SDK 31), built for SDK 36 with Kotlin 2.2.</td></tr>
+              <tr><td>Libraries</td><td>Jetpack Compose with Material 3, Coil for images and video frames, and telephoto for pinch-zoom.</td></tr>
+              <tr><td>Build</td><td>Gradle Kotlin DSL with a version catalog.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline" class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Timeline</p>
+          <h2>How it came together</h2>
+          <p>Dates come from the commits and release tags in each repository.</p>
+        </div>
+        <ol class="timeline">
+          <li>
+            <span class="when">2026-03-31</span>
+            <h3>First commit</h3>
+            <p>Video and image libraries land together, with copy and move progress.</p>
+          </li>
+          <li>
+            <span class="when">2026-04-07</span>
+            <h3>Shared core</h3>
+            <p>Duplicate data classes and helpers from both apps are extracted into one <code>common</code> module.</p>
+          </li>
+          <li>
+            <span class="when">2026-06-26</span>
+            <h3>Drag-to-reorder</h3>
+            <p>Custom ordering of albums and media is built in phases, from storage through to backup.</p>
+          </li>
+          <li>
+            <span class="when">2026-07-23</span>
+            <h3>Transfer app</h3>
+            <p>The Dropbox transfer app is added, along with a shared internal trash across all three apps.</p>
+          </li>
+          <li>
+            <span class="when">2026-09-02</span>
+            <h3>Version 1.4</h3>
+            <p>The video preview feature is merged and the version moves to 1.4.</p>
+          </li>
+          <li>
+            <span class="when">2026-11-23</span>
+            <h3>Website</h3>
+            <p>The project website and Google Play assets are published, and the README is added.</p>
+          </li>
+          <li>
+            <span class="when">2026-11-24</span>
+            <h3>Store links</h3>
+            <p>Google Play buttons on the website are linked to the store listings.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="ai">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How AI was involved</p>
+          <h2>Built with AI, steered by me</h2>
+          <p>This is the project where I used AI the most, and where I set the most rules for it.</p>
+        </div>
+        <div class="split">
+          <div>
+            <h3>What AI did</h3>
+            <ul class="feature-list">
+              <li>Claude Code and GitHub Copilot both worked on the Android code, and Claude Code also built the website.</li>
+              <li>Both assistants read the same rule file, so they follow the same instructions: shared code first, both apps must behave alike, and bump the build number before every install.</li>
+              <li>Helped with feature work and the planning notes kept in the docs folder.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What I did</h3>
+            <ul class="feature-list">
+              <li>Decided the product: one app per media type, private, offline, no accounts.</li>
+              <li>Designed the structure: two thin apps over one shared module, with a script that checks the apps stay consistent.</li>
+              <li>Wrote the working rules the assistants follow, and reviewed what they produced.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note">In the Git history of the Android repository, 12 of 127 commits list a Claude model as co-author and 7 list GitHub Copilot. All 8 commits in the website repository list Claude Opus 5.5.</p>
+      </div>
+    </section>
+
+    <section id="source" class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Source code</p>
+          <h2>Read the code</h2>
+          <p>The Android code is organised as a shared module plus thin apps. The Android repository is private, so these are real excerpts rather than links. The website is open source.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Where</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>common/</code></td><td>Shared models, sorting, custom order, backup, USB access, Dropbox client and the Compose components both apps use.</td></tr>
+              <tr><td><code>image-library/</code></td><td>The Solo Photos app: activity, viewmodels, screens and the image viewer.</td></tr>
+              <tr><td><code>video-library/</code></td><td>The Solo Videos app: the same structure, with the video player.</td></tr>
+              <tr><td><code>gallery-transfer-library/</code></td><td>The Dropbox bulk and automatic upload app.</td></tr>
+              <tr><td><code>scripts/verify-consistency.ps1</code></td><td>Checks that the two apps stay consistent with each other.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="split snippets">
+          <div class="code-block">
+            <div class="code-title">common/.../data/model/MixedItem.kt <button class="copy" type="button">Copy</button></div>
+            <pre>sealed class MixedItem {
+    data class Folder(val folder: FolderItem) : MixedItem()
+    data class Group(val group: GroupItem) : MixedItem()
+
+    /** Name used for non-custom sort comparisons. */
+    val sortKey: String
+        get() = when (this) {
+            is Folder -&gt; folder.name
+            is Group  -&gt; group.name
+        }</pre>
+          </div>
+          <div class="code-block">
+            <div class="code-title">common/.../data/util/MediaOrder.kt <button class="copy" type="button">Copy</button></div>
+            <pre>/** Pure, Android-free custom media order logic shared by image-library and video-library. */
+object MediaOrder {
+
+    const val MAX_ALBUMS = 500
+
+    /**
+     * Orders [items] by [saved]. Items not in the saved order (new files) go first, newest first,
+     * matching how new albums/groups are prepended elsewhere.
+     */
+    fun &lt;T&gt; apply(items: List&lt;T&gt;, saved: SavedMediaOrder, idOf: (T) -&gt; Long, pathOf: (T) -&gt; String): List&lt;T&gt; {</pre>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/Pamartinez/solo-gallery" target="_blank" rel="noopener">Website source on GitHub ↗</a>
+          <a class="button button-secondary" href=".././#projects">All projects</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2>See the apps</h2>
+        <p class="lead">Screenshots, features and the store links are on the Solo Gallery website.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://pamartinez.github.io/solo-gallery/" target="_blank" rel="noopener">Visit the website ↗</a>
+          <a class="button button-secondary" href=".././#projects">All projects</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <site-footer root="../"></site-footer>
+</body>
+</html>

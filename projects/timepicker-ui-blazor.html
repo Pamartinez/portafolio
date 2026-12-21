@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TimepickerUI.Blazor · Pablo Martinez</title>
+  <meta name="description" content="TimepickerUI.Blazor: a native Blazor analog time picker with 12h and 24h modes, 12 themes and no JavaScript for the clock logic.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site.js"></script>
+</head>
+<body>
+  <site-header current="projects" root="../"></site-header>
+
+  <main id="main">
+    <section class="project-hero">
+      <div class="container">
+        <p class="breadcrumb"><a href=".././#projects">Projects</a> / TimepickerUI.Blazor</p>
+        <div class="title">
+          <img src="../assets/img/timepicker-ui-blazor.svg" alt="" width="76" height="76">
+          <h1>TimepickerUI.Blazor</h1>
+        </div>
+        <p class="lead">A native Blazor analog time picker. Click or drag around the clock to choose the hour and minute, in 12 or 24 hour mode. The clock logic is plain C#, with no JavaScript for it.</p>
+        <ul class="tags meta"><li>Blazor</li><li>.NET 8+</li><li>12 themes</li><li>Open source</li></ul>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://pamartinez.github.io/timepicker-ui/" target="_blank" rel="noopener">Live demo ↗</a>
+          <a class="button button-secondary" href="https://github.com/Pamartinez/timepicker-ui" target="_blank" rel="noopener">Source on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-soft">
+      <div class="container">
+        <div class="split">
+          <div>
+            <p class="eyebrow">Why</p>
+            <h2>A clock picker that feels native in Blazor</h2>
+            <p class="lead">It is a C# and Razor port of <a href="https://github.com/pglejzer/timepicker-ui" target="_blank" rel="noopener">timepicker-ui</a> by pglejzer, which also provides the CSS themes. This is the first phase: the analog clock.</p>
+          </div>
+          <ul class="feature-list">
+            <li><strong>Analog clock, 12h and 24h.</strong> 24 hour mode uses an inner and an outer ring.</li>
+            <li><strong>12 built-in themes.</strong> Basic, Crane, CraneStraight, M2, M3Green, Dark, Glassmorphic, Pastel, Ai, Cyberpunk, Blueprint and BlueprintDark.</li>
+            <li><strong>Clock logic in C#.</strong> Angles, snapping and value mapping are pure C#. A small script only handles scroll lock, ripple, pointer capture and reduced motion.</li>
+            <li><strong>Server and WebAssembly.</strong> Works in both Blazor hosting models.</li>
+            <li><strong>Accessible dialog.</strong> The picker opens in a modal with ARIA attributes, and respects reduced motion.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Quick start</p>
+          <h2>Add the stylesheet, then the component</h2>
+        </div>
+        <div class="split">
+          <div class="code-block">
+            <div class="code-title">App.razor or index.html <button class="copy" type="button">Copy</button></div>
+            <pre>&lt;link rel="stylesheet" href="_content/TimepickerUI.Blazor/css/index.css" /&gt;</pre>
+          </div>
+          <div class="code-block">
+            <div class="code-title">Page.razor <button class="copy" type="button">Copy</button></div>
+            <pre>@using TimepickerUI.Blazor
+
+&lt;TimePicker @bind-Value="_time"
+            ClockType="TimePickerClockType.TwelveHour"
+            Theme="TimePickerTheme.Dark"
+            OnConfirm="OnConfirm" /&gt;
+
+@code {
+    private string _time = "12:00 PM";
+    private void OnConfirm(ConfirmEventData d) { }
+}</pre>
+          </div>
+        </div>
+        <p class="note">Version 0.1.0 is not on NuGet yet. To try it, run the demo from the repository: <code>dotnet run --project samples/TimepickerUI.Blazor.Sample</code>.</p>
+      </div>
+    </section>
+
+    <section class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Parameters</p>
+          <h2>Key settings</h2>
+          <p>It also raises events such as <code>OnConfirm</code>, <code>OnSelectHour</code> and <code>OnSelectMinute</code>, and has <code>OpenAsync</code>, <code>CloseAsync</code> and <code>GetValue</code> methods.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Parameter</th><th>Default</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>Value</code></td><td>none</td><td>Two-way bound time, as <code>HH:MM</code> or <code>HH:MM AM/PM</code>.</td></tr>
+              <tr><td><code>ClockType</code></td><td><code>TwelveHour</code></td><td>12 or 24 hour clock.</td></tr>
+              <tr><td><code>Theme</code></td><td><code>Basic</code></td><td>One of the 12 built-in themes.</td></tr>
+              <tr><td><code>Animation</code></td><td><code>true</code></td><td>Backdrop fade, clock scale-in and hand rotation.</td></tr>
+              <tr><td><code>Editable</code></td><td><code>false</code></td><td>Lets users type into the hour and minute fields.</td></tr>
+              <tr><td><code>IncrementHours</code> / <code>IncrementMinutes</code></td><td><code>1</code></td><td>Snap increments.</td></tr>
+              <tr><td><code>AutoSwitchToMinutes</code></td><td><code>true</code></td><td>Moves on to minutes after the hour is picked.</td></tr>
+              <tr><td><code>SmoothHourSnap</code></td><td><code>true</code></td><td>The hand follows the pointer and snaps on release.</td></tr>
+              <tr><td><code>Labels</code></td><td>English</td><td>Every visible and screen reader string.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Not in this first phase: scroll-wheel and compact-wheel modes, the range, timezone and wheel plugins, mobile landscape view, inline mode and disabled times.</p>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Timeline</p>
+          <h2>How it came together</h2>
+          <p>Dates come from the commits and release tags in each repository.</p>
+        </div>
+        <ol class="timeline">
+          <li>
+            <span class="when">2026-12-09</span>
+            <h3>Library and sample</h3>
+            <p>The first commit adds the Razor component, the pure C# clock engine and a sample app.</p>
+          </li>
+          <li>
+            <span class="when">2026-12-09</span>
+            <h3>Examples site</h3>
+            <p>The demo becomes an examples site with 16 live demos, copyable snippets and a light and dark toggle.</p>
+          </li>
+          <li>
+            <span class="when">2026-12-09</span>
+            <h3>WebAssembly and GitHub Pages</h3>
+            <p>The demo is converted to Blazor WebAssembly and deployed to GitHub Pages with a workflow.</p>
+          </li>
+          <li>
+            <span class="when">2026-12-09</span>
+            <h3>Repository link</h3>
+            <p>A GitHub link is added to the demo header.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="ai" class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How AI was involved</p>
+          <h2>Built with AI, steered by me</h2>
+          <p>I built this one quickly with Claude Opus 5.5 and kept the first version small on purpose.</p>
+        </div>
+        <div class="split">
+          <div>
+            <h3>What AI did</h3>
+            <ul class="feature-list">
+              <li>Worked with me on the port from the original JavaScript library to C# and Razor: the clock maths, the component and its dialog.</li>
+              <li>Built the examples site with its 16 demos and copyable snippets.</li>
+              <li>Set up the WebAssembly demo and the GitHub Pages deployment.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What I did</h3>
+            <ul class="feature-list">
+              <li>Chose the scope of the first phase: the analog clock only, with the rest listed as not built yet.</li>
+              <li>Decided the clock logic should be C#, with JavaScript only for pointer capture, ripple and scroll lock.</li>
+              <li>Credited the original timepicker-ui by pglejzer as the source of the design and themes.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note">In the Git history, all 4 commits list Claude Opus 5.5 as co-author, and all were made on the same day.</p>
+      </div>
+    </section>
+
+    <section id="source">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Source code</p>
+          <h2>Read the code</h2>
+          <p>The clock maths is a handful of small static classes you can read in one sitting.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Where</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://github.com/Pamartinez/timepicker-ui/blob/main/src/TimepickerUI.Blazor/Components/TimePicker.razor" target="_blank" rel="noopener"><code>src/TimepickerUI.Blazor/Components/TimePicker.razor</code></a></td><td>The component: a trigger input and the modal dialog.</td></tr>
+              <tr><td><a href="https://github.com/Pamartinez/timepicker-ui/tree/main/src/TimepickerUI.Blazor/Clock/" target="_blank" rel="noopener"><code>src/TimepickerUI.Blazor/Clock/</code></a></td><td>Pure C# clock maths: <code>AngleMath</code>, <code>HourMath</code>, <code>MinuteMath</code> and <code>ClockEngine</code>.</td></tr>
+              <tr><td><a href="https://github.com/Pamartinez/timepicker-ui/tree/main/src/TimepickerUI.Blazor/Models/" target="_blank" rel="noopener"><code>src/TimepickerUI.Blazor/Models/</code></a></td><td>Enums, labels, values and event records.</td></tr>
+              <tr><td><a href="https://github.com/Pamartinez/timepicker-ui/tree/main/src/TimepickerUI.Blazor/wwwroot/" target="_blank" rel="noopener"><code>src/TimepickerUI.Blazor/wwwroot/</code></a></td><td>The small script and the CSS themes.</td></tr>
+              <tr><td><a href="https://github.com/Pamartinez/timepicker-ui/tree/main/samples/TimepickerUI.Blazor.Sample/" target="_blank" rel="noopener"><code>samples/TimepickerUI.Blazor.Sample/</code></a></td><td>The WebAssembly examples site.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="split snippets">
+          <div class="code-block">
+            <div class="code-title">Clock/AngleMath.cs <button class="copy" type="button">Copy</button></div>
+            <pre>public static double CalculateRawAngle(double pointerX, double pointerY, double centerX, double centerY)
+{
+    var deltaX = pointerX - centerX;
+    var deltaY = pointerY - centerY;
+    var radians = Math.Atan2(deltaY, deltaX);
+    var degrees = radians * 180 / Math.PI + 90;
+    return NormalizeAngle(degrees);
+}</pre>
+          </div>
+          <div class="code-block">
+            <div class="code-title">Clock/ClockEngine.cs <button class="copy" type="button">Copy</button></div>
+            <pre>private static EngineOutput ProcessMinutes(double rawAngle, EngineInput input)
+{
+    var increment = input.IncrementMinutes * 6;
+    var snappedAngle = AngleMath.SnapToIncrement(rawAngle, increment);
+
+    var index = MinuteMath.AngleToIndex(snappedAngle);
+    var value = MinuteMath.IndexToValue(index);
+    var finalAngle = MinuteMath.IndexToAngle(index);
+
+    return new EngineOutput(finalAngle, value, index, false);
+}</pre>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/Pamartinez/timepicker-ui" target="_blank" rel="noopener">Source on GitHub ↗</a>
+          <a class="button button-secondary" href=".././#projects">All projects</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-soft cta">
+      <div class="container">
+        <h2>Try the clock</h2>
+        <p class="lead">The live demo shows all 12 themes and both clock modes.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://pamartinez.github.io/timepicker-ui/" target="_blank" rel="noopener">Live demo ↗</a>
+          <a class="button button-secondary" href=".././#projects">All projects</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <site-footer root="../"></site-footer>
+</body>
+</html>

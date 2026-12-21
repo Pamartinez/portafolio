@@ -271,3 +271,13 @@ a.contact-item:hover { border-color: var(--text-faint); text-decoration: none; }
   td { display: block; padding: .15rem 0; border: 0; }
   td:first-child { font-weight: 650; }
 }
+
+/* Project detail pages */
+.note {
+  margin: 2rem 0 0; padding: 1rem 1.25rem; border: 1px solid var(--border); border-left: 3px solid var(--accent);
+  border-radius: var(--radius); background: var(--surface); color: var(--text-soft); font-size: .95rem;
+}
+.snippets { margin-top: 2rem; }
+.snippets .code-block { min-width: 0; }
+.split > * { min-width: 0; }
+.split h3 + .feature-list { margin-top: .75rem; }

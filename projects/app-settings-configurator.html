@@ -103,7 +103,111 @@ var app = builder.Build();</pre>
       </div>
     </section>
 
-    <section class="cta">
+    <section id="timeline">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Timeline</p>
+          <h2>How it came together</h2>
+          <p>Dates come from the commits and release tags in each repository.</p>
+        </div>
+        <ol class="timeline">
+          <li>
+            <span class="when">2026-12-05</span>
+            <h3>First commit</h3>
+            <p>A multi-targeted library that adds layered JSON settings to <code>IConfigurationBuilder</code>, with an options overload, a host environment overload and a beginner-friendly README.</p>
+          </li>
+          <li>
+            <span class="when">2026-12-07</span>
+            <h3>1.0.0</h3>
+            <p>NuGet packaging and CI, then <code>1.0.0-beta.1</code> and the stable <code>1.0.0</code>.</p>
+          </li>
+          <li>
+            <span class="when">2026-12-08</span>
+            <h3>1.1.0</h3>
+            <p>Adds <code>GetLoadedSettingsFiles</code>, case-insensitive file names and watching of missing files when reload is on.</p>
+          </li>
+          <li>
+            <span class="when">2026-12-08</span>
+            <h3>1.1.1 and 1.1.2</h3>
+            <p>Each settings folder is listed once per call. A beta fix stops the library loading earlier sources a second time while reading the host environment, released as <code>1.1.2</code> after two betas.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="ai" class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How AI was involved</p>
+          <h2>Built with AI, steered by me</h2>
+          <p>Claude Opus 5.5 worked with me on the code, the tests and the docs. I owned the file naming rules and what shipped.</p>
+        </div>
+        <div class="split">
+          <div>
+            <h3>What AI did</h3>
+            <ul class="feature-list">
+              <li>Co-wrote the library, which targets .NET Standard 2.0, .NET Framework 4.8 and .NET 8 to 10, along with its tests (about 90 test methods).</li>
+              <li>Helped chase down edge cases after release: file names on case-sensitive Linux, files that appear after startup, and the double loading fixed in 1.1.2.</li>
+              <li>Helped write the beginner README with its five-step setup, FAQ and troubleshooting.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What I did</h3>
+            <ul class="feature-list">
+              <li>Defined the file naming and load order: environment, then AWS account and region.</li>
+              <li>Decided what each fix was worth shipping, and released each one as a beta before the final version.</li>
+              <li>Kept the net48 tests running on a Windows CI runner so .NET Framework apps stay supported.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note">In the Git history, 20 of 21 commits list Claude Opus 5.5 as co-author. The other is the repository's initial commit.</p>
+      </div>
+    </section>
+
+    <section id="source">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Source code</p>
+          <h2>Read the code</h2>
+          <p>A small library: one file with the extension methods and one options class.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Where</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://github.com/Pamartinez/AppSettingsConfigurator/blob/main/src/AppSettingsConfigurator/ConfigurationBuilderExtensions.cs" target="_blank" rel="noopener"><code>ConfigurationBuilderExtensions.cs</code></a></td><td>The public API on <code>IConfigurationBuilder</code>: <code>AddApplicationSettings</code>, <code>AddEnvironmentSettings</code> and <code>AddOverrideSettings</code>, plus the helper that adds each optional JSON file.</td></tr>
+              <tr><td><a href="https://github.com/Pamartinez/AppSettingsConfigurator/blob/main/src/AppSettingsConfigurator/ApplicationSettingsOptions.cs" target="_blank" rel="noopener"><code>ApplicationSettingsOptions.cs</code></a></td><td>The options class behind the <code>o =&gt; { }</code> overloads.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class=" snippets">
+          <div class="code-block">
+            <div class="code-title">ConfigurationBuilderExtensions.cs <button class="copy" type="button">Copy</button></div>
+            <pre>public static IConfigurationBuilder AddOverrideSettings(
+    this IConfigurationBuilder configBuilder,
+    IEnumerable&lt;string&gt;? overrideFilePaths,
+    string basePath = "Settings",
+    bool reloadOnChange = false)
+{
+    if (overrideFilePaths != null)
+    {
+        var listings = new FolderListings();
+        foreach (string filePath in overrideFilePaths)
+            configBuilder.AddOptionalJsonFile(filePath, basePath, reloadOnChange, listings);
+    }
+
+    return configBuilder;
+}</pre>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/Pamartinez/AppSettingsConfigurator" target="_blank" rel="noopener">Source on GitHub ↗</a>
+          <a class="button button-secondary" href=".././#projects">All projects</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-soft cta">
       <div class="container">
         <h2>Full documentation on GitHub</h2>
         <p class="lead">Examples for every kind of app, all options and a troubleshooting guide are in the README.</p>
