@@ -21,14 +21,14 @@
           <h1>ApiClientBuilderExtensions</h1>
         </div>
         <p class="lead">Configure an <code>HttpClient</code> from <code>IConfiguration</code>: base URL, timeout, and a Polly v8 resilience pipeline with retry, circuit breaker, concurrency limiter and per-try timeout. All of it from appsettings, in one call.</p>
-        <ul class="tags meta"><li>v2.0 beta</li><li>.NET 8 · 9 · 10</li><li>Polly v8</li><li>Microsoft.Extensions.Http.Resilience</li><li>MIT</li></ul>
+        <ul class="tags meta"><li>v2.0.1</li><li>Package ID: HttpClient.API.Extensions</li><li>.NET 8 · 9 · 10</li><li>Polly v8</li><li>Microsoft.Extensions.Http.Resilience</li><li>MIT</li></ul>
         <div class="code-block install">
           <div class="code-title">Install <button class="copy" type="button">Copy</button></div>
-          <pre>dotnet add package ApiClientBuilderExtensions --prerelease</pre>
+          <pre>dotnet add package HttpClient.API.Extensions</pre>
         </div>
         <div class="hero-actions">
-          <a class="button button-primary" href="https://www.nuget.org/packages/ApiClientBuilderExtensions" target="_blank" rel="noopener">View on NuGet ↗</a>
-          <a class="button button-secondary" href="https://github.com/Pamartinez/ApiClientBuilderExtensions" target="_blank" rel="noopener">Source on GitHub ↗</a>
+          <a class="button button-primary" href="https://www.nuget.org/packages/HttpClient.API.Extensions" target="_blank" rel="noopener">View on NuGet ↗</a>
+          <a class="button button-secondary" href="https://github.com/Pamartinez/HttpClient.API.Extensions" target="_blank" rel="noopener">Source on GitHub ↗</a>
         </div>
       </div>
     </section>
@@ -116,7 +116,7 @@ services.AddApiClientMetrics();</pre>
           <p class="eyebrow">Settings</p>
           <h2>What each setting does</h2>
           <p>Each object turns its strategy on; a missing object leaves it off. The pipeline runs outermost first: retry, circuit breaker, concurrency limiter, per-try timeout.</p>
-          <p>Upgrading from 1.x? Version 2.0 replaces the <code>ClientPolicy</code> section with <code>Resilience</code>. See <a href="https://github.com/Pamartinez/ApiClientBuilderExtensions#breaking-changes-from-1x" target="_blank" rel="noopener">Breaking changes from 1.x</a>.</p>
+          <p>Upgrading from 1.x? Version 2.0 replaces the <code>ClientPolicy</code> section with <code>Resilience</code>. See <a href="https://github.com/Pamartinez/HttpClient.API.Extensions#breaking-changes-from-1x" target="_blank" rel="noopener">Breaking changes from 1.x</a>.</p>
         </div>
         <div class="table-wrap">
           <table>
@@ -136,12 +136,140 @@ services.AddApiClientMetrics();</pre>
       </div>
     </section>
 
-    <section class="cta">
+    <section id="timeline">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Timeline</p>
+          <h2>How it came together</h2>
+          <p>Dates come from the commits and release tags in each repository.</p>
+        </div>
+        <ol class="timeline">
+          <li>
+            <span class="when">2026-12-06</span>
+            <h3>First commit</h3>
+            <p>The library starts as <code>ApiClientBuilderExtensions</code>: an <code>HttpClient</code> configured from <code>IConfiguration</code>, with a Polly retry pipeline.</p>
+          </li>
+          <li>
+            <span class="when">2026-12-07</span>
+            <h3>NuGet packaging and CI</h3>
+            <p>Package metadata, icon and build workflows land, then the first release is tagged as <code>1.0.0-beta.1</code> and <code>1.0.0</code>.</p>
+          </li>
+          <li>
+            <span class="when">2026-12-08</span>
+            <h3>2.0: one object per Polly strategy</h3>
+            <p>Resilience settings are redesigned so each strategy (retry, circuit breaker, timeout, concurrency limiter) is its own settings object. Released as <code>2.0.0-beta.1</code>, then <code>2.0.0</code>.</p>
+          </li>
+          <li>
+            <span class="when">2026-12-09</span>
+            <h3>Renamed to HttpClient.API.Extensions</h3>
+            <p>Package ID, namespace, projects, meter name and log category are renamed to match the repository. Released as <code>2.0.1</code>.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="ai" class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How AI was involved</p>
+          <h2>Built with AI, steered by me</h2>
+          <p>Claude Opus 5.5 was my pair programmer on this library. I set the design and the release plan.</p>
+        </div>
+        <div class="split">
+          <div>
+            <h3>What AI did</h3>
+            <ul class="feature-list">
+              <li>Worked with me on the library code, from the first commit through the 2.0 redesign and the rename.</li>
+              <li>Co-wrote the test suite: about 140 test methods covering retry, circuit breaker, timeouts, concurrency, metrics and edge cases.</li>
+              <li>Helped draft the README, including the migration guide from 1.x.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What I did</h3>
+            <ul class="feature-list">
+              <li>Decided what the library should do: every Polly option from appsettings, shared defaults, and validation at startup.</li>
+              <li>Chose the 2.0 breaking change and the rename, and documented how to upgrade.</li>
+              <li>Ran the release: a beta first, then the stable version, published through NuGet trusted publishing so no API key is stored.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note">In the Git history, all 8 commits list Claude Opus 5.5 as co-author.</p>
+      </div>
+    </section>
+
+    <section id="source">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Source code</p>
+          <h2>Read the code</h2>
+          <p>The public API is two extension classes. Everything else is options, Polly wiring and metrics.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Where</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://github.com/Pamartinez/HttpClient.API.Extensions/blob/main/src/HttpClient.API.Extensions/IServiceCollectionExtensions.cs" target="_blank" rel="noopener"><code>IServiceCollectionExtensions.cs</code></a></td><td>Entry points: <code>AddApiClientDefaults</code> and <code>AddApiClient&lt;TClient, TImplementation&gt;</code>.</td></tr>
+              <tr><td><a href="https://github.com/Pamartinez/HttpClient.API.Extensions/blob/main/src/HttpClient.API.Extensions/IHttpClientBuilderExtensions.cs" target="_blank" rel="noopener"><code>IHttpClientBuilderExtensions.cs</code></a></td><td>The same registration on an existing <code>IHttpClientBuilder</code>, plus <code>AddResponseLogging</code>.</td></tr>
+              <tr><td><a href="https://github.com/Pamartinez/HttpClient.API.Extensions/blob/main/src/HttpClient.API.Extensions/ClientOptions.cs" target="_blank" rel="noopener"><code>ClientOptions.cs</code></a></td><td>The <code>Client</code> settings section: base URL and timeout.</td></tr>
+              <tr><td><a href="https://github.com/Pamartinez/HttpClient.API.Extensions/tree/main/src/HttpClient.API.Extensions/Resilience/" target="_blank" rel="noopener"><code>Resilience/</code></a></td><td><code>ResilienceOptions</code> with one Polly options object per strategy, and the policy event handlers.</td></tr>
+              <tr><td><a href="https://github.com/Pamartinez/HttpClient.API.Extensions/tree/main/src/HttpClient.API.Extensions/Metrics/" target="_blank" rel="noopener"><code>Metrics/</code></a></td><td>Opt-in metrics through <code>System.Diagnostics.Metrics</code>.</td></tr>
+              <tr><td><a href="https://github.com/Pamartinez/HttpClient.API.Extensions/blob/main/src/HttpClient.API.Extensions/ResponseLoggingHandler.cs" target="_blank" rel="noopener"><code>ResponseLoggingHandler.cs</code></a></td><td>Delegating handler that logs responses.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="split snippets">
+          <div class="code-block">
+            <div class="code-title">IServiceCollectionExtensions.cs <button class="copy" type="button">Copy</button></div>
+            <pre>public static IHttpClientBuilder AddApiClient&lt;TClient, TImplementation&gt;(
+    this IServiceCollection services,
+    IConfiguration configuration,
+    Action&lt;System.Net.Http.HttpClient&gt;? configureClient = null,
+    Func&lt;HttpResponseMessage, bool&gt;? rateLimitedResponsePredicate = null,
+    Func&lt;IServiceProvider, bool&gt;? circuitBreakerEnabled = null)
+    where TClient : class
+    where TImplementation : class, TClient
+{
+    ArgumentNullException.ThrowIfNull(services);
+
+    var builder = services.AddHttpClient&lt;TClient, TImplementation&gt;()
+        .AddApiClient(configuration, rateLimitedResponsePredicate, circuitBreakerEnabled);
+
+    if (configureClient != null) builder.ConfigureHttpClient(configureClient);
+
+    return builder;
+}</pre>
+          </div>
+          <div class="code-block">
+            <div class="code-title">Resilience/ResilienceOptions.cs <button class="copy" type="button">Copy</button></div>
+            <pre>public class ResilienceOptions
+{
+    public string? MetricsPrefix { get; set; }
+
+    public RetryStrategyOptions&lt;HttpResponseMessage&gt;? Retry { get; set; }
+
+    public CircuitBreakerStrategyOptions&lt;HttpResponseMessage&gt;? CircuitBreaker { get; set; }
+
+    public TimeoutStrategyOptions? Timeout { get; set; }
+
+    public ConcurrencyLimiterOptions? ConcurrencyLimiter { get; set; }
+
+    public Func&lt;HttpResponseMessage, bool&gt;? RateLimitedResponsePredicate { get; set; }
+}</pre>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/Pamartinez/HttpClient.API.Extensions" target="_blank" rel="noopener">Source on GitHub ↗</a>
+          <a class="button button-secondary" href=".././#projects">All projects</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-soft cta">
       <div class="container">
         <h2>Full documentation on GitHub</h2>
         <p class="lead">Shared settings, metrics, response logging, the circuit breaker toggle, every option and the 1.x migration are covered in the README.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="https://github.com/Pamartinez/ApiClientBuilderExtensions#readme" target="_blank" rel="noopener">Read the docs ↗</a>
+          <a class="button button-primary" href="https://github.com/Pamartinez/HttpClient.API.Extensions#readme" target="_blank" rel="noopener">Read the docs ↗</a>
           <a class="button button-secondary" href=".././#projects">All projects</a>
         </div>
       </div>

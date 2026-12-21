@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loan Calculator · Pablo Martinez</title>
+  <meta name="description" content="Loan Calculator: a loan amortization web component with extra-payment scenarios, interactive charts, loan comparison and PDF reports.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site.js"></script>
+</head>
+<body>
+  <site-header current="projects" root="../"></site-header>
+
+  <main id="main">
+    <section class="project-hero">
+      <div class="container">
+        <p class="breadcrumb"><a href=".././#projects">Projects</a> / Loan Calculator</p>
+        <div class="title">
+          <img src="../assets/img/loan-calculator.svg" alt="" width="76" height="76">
+          <h1>Loan Calculator</h1>
+        </div>
+        <p class="lead">A loan amortization calculator built as web components. Enter a loan, add extra payments, and see the schedule, charts, comparisons and a printable report.</p>
+        <ul class="tags meta"><li>Stencil</li><li>TypeScript</li><li>Web Component</li></ul>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://pamartinez.github.io/loan-calculator/" target="_blank" rel="noopener">Live demo ↗</a>
+          <a class="button button-secondary" href="https://github.com/Pamartinez/loan-calculator" target="_blank" rel="noopener">Source on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-soft">
+      <div class="container">
+        <div class="split">
+          <div>
+            <p class="eyebrow">Why</p>
+            <h2>See what extra payments really save</h2>
+            <p class="lead">Most calculators show one schedule. This one builds the schedule with and without your extra payments side by side, so the savings are visible.</p>
+          </div>
+          <ul class="feature-list">
+            <li><strong>Standard and extra-principal schedules,</strong> monthly and yearly, with escrow and terms in years or months.</li>
+            <li><strong>Extra payments.</strong> Add one-off extra payments, or record the real payments you made to override the calculated interest.</li>
+            <li><strong>Several loans.</strong> Keep multiple loans in tabs, saved in the browser, and export or import them as JSON.</li>
+            <li><strong>Charts.</strong> Balance, pie, bar, cumulative payments, savings comparison, payoff progress and a key-metrics dashboard.</li>
+            <li><strong>PDF report</strong> from the browser's print dialog, with no PDF library.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Quick start</p>
+          <h2>Run it locally</h2>
+          <p>The main components are <code>&lt;loan-calculator-main&gt;</code> (a demo shell with tabs) and <code>&lt;loan-calculator-app&gt;</code> (the multi-loan app).</p>
+        </div>
+        <div class="split">
+          <div class="code-block">
+            <div class="code-title">Terminal <button class="copy" type="button">Copy</button></div>
+            <pre>npm install
+npm start
+npm test</pre>
+          </div>
+          <div class="code-block">
+            <div class="code-title">index.html <button class="copy" type="button">Copy</button></div>
+            <pre>&lt;script type="module" src="./build/loan-calculator.esm.js"&gt;&lt;/script&gt;
+
+&lt;loan-calculator-app&gt;&lt;/loan-calculator-app&gt;</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Design choices</p>
+          <h2>Small on purpose</h2>
+        </div>
+        <div class="split">
+          <ul class="feature-list">
+            <li><strong>No chart library.</strong> The charts are drawn by hand, so the bundle stays small.</li>
+            <li><strong>No PDF library.</strong> The report renders in a hidden frame and prints, so users save it from the print dialog.</li>
+            <li><strong>Payment is an input.</strong> The total monthly payment is entered and escrow is subtracted from it, rather than derived from a term formula.</li>
+          </ul>
+          <ul class="feature-list">
+            <li><strong>Shadow DOM.</strong> Styles don't leak in or out, and colours can be changed with CSS variables.</li>
+            <li><strong>Tested.</strong> 15 spec files and an end-to-end test cover the maths, inputs and components.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Timeline</p>
+          <h2>How it came together</h2>
+          <p>Dates come from the commits and release tags in each repository.</p>
+        </div>
+        <ol class="timeline">
+          <li>
+            <span class="when">2025-11-24</span>
+            <h3>First commit</h3>
+            <p>The first version already has the amortization maths, PDF report, charts and the multi-loan app, and a GitHub Pages deployment the same day.</p>
+          </li>
+          <li>
+            <span class="when">2025-11-25</span>
+            <h3>UI polish</h3>
+            <p>A run of interface fixes over two days, and the amortization calculator component is added.</p>
+          </li>
+          <li>
+            <span class="when">2025-11-29</span>
+            <h3>Real payments</h3>
+            <p>A new input records actual payments, which feed into the schedule.</p>
+          </li>
+          <li>
+            <span class="when">2025-12-01</span>
+            <h3>Refactor</h3>
+            <p>A cleanup of the calculator, the payment input and the amortization code across 24 files.</p>
+          </li>
+          <li>
+            <span class="when">2026-05-07</span>
+            <h3>Calculation fixes</h3>
+            <p>Fixes a hard-coded payoff percentage, "Years to pay off" showing 31 instead of 30, and pie-chart hover positions.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="ai" class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How AI was involved</p>
+          <h2>Built with AI, steered by me</h2>
+          <p>AI helped me here mainly as a test writer. The design and the maths are mine.</p>
+        </div>
+        <div class="split">
+          <div>
+            <h3>What AI did</h3>
+            <ul class="feature-list">
+              <li>Claude Code wrote and ran the automated tests (utility unit tests, component spec tests and end-to-end tests) and reported the bugs they uncovered.</li>
+              <li>GitHub Copilot follows the project's instruction file, which sets the working rules: go slowly, ask questions and build before finishing.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What I did</h3>
+            <ul class="feature-list">
+              <li>The design, requirements and final decisions.</li>
+              <li>Reviewed the AI output before keeping it, and reviewed the bug fixes the tests pointed to.</li>
+              <li>Found and fixed the calculation bugs in May 2026.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note">This follows the "How AI Was Involved" section of the project's README. The commit history carries no AI co-author notes.</p>
+      </div>
+    </section>
+
+    <section id="source">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Source code</p>
+          <h2>Read the code</h2>
+          <p>Stencil components in <code>src/components</code>, with the loan maths kept separate in <code>src/utils</code>.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Where</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://github.com/Pamartinez/loan-calculator/blob/main/src/utils/amortization.ts" target="_blank" rel="noopener"><code>src/utils/amortization.ts</code></a></td><td>Builds the standard and with-extra-payments schedules.</td></tr>
+              <tr><td><a href="https://github.com/Pamartinez/loan-calculator/blob/main/src/utils/pdf-generator.ts" target="_blank" rel="noopener"><code>src/utils/pdf-generator.ts</code></a></td><td>Renders the report in a hidden frame and prints it.</td></tr>
+              <tr><td><a href="https://github.com/Pamartinez/loan-calculator/tree/main/src/components/loan-calculator-app/" target="_blank" rel="noopener"><code>src/components/loan-calculator-app/</code></a></td><td>The multi-loan app with its summary and details views.</td></tr>
+              <tr><td><a href="https://github.com/Pamartinez/loan-calculator/tree/main/src/components/amortization-schedule/" target="_blank" rel="noopener"><code>src/components/amortization-schedule/</code></a></td><td>The schedule tables and summary.</td></tr>
+              <tr><td><a href="https://github.com/Pamartinez/loan-calculator/tree/main/src/components/graphics/" target="_blank" rel="noopener"><code>src/components/graphics/</code></a></td><td>The charts, key-metrics dashboard and payoff progress.</td></tr>
+              <tr><td><a href="https://github.com/Pamartinez/loan-calculator/tree/main/src/components/loan-report/" target="_blank" rel="noopener"><code>src/components/loan-report/</code></a></td><td>The printable report.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class=" snippets">
+          <div class="code-block">
+            <div class="code-title">src/utils/amortization.ts (excerpt) <button class="copy" type="button">Copy</button></div>
+            <pre>let interestPayment = remainingBalance * monthlyRate;
+
+if (paymentRecordsForMonth.length &gt; 0) {
+  interestPayment = paymentRecordsForMonth.reduce((sum, entry) =&gt; sum + entry.interest, 0);
+}
+
+let principalPayment = principalAndInterestPayment - interestPayment;
+
+// Check if there are additional payments for this month and sum them
+const additionalEntriesForMonth = amortizationEntries.filter(entry =&gt; entry.date === currentDateStr);
+const extraPrincipalPayment = additionalEntriesForMonth.reduce((sum, entry) =&gt; sum + entry.amount, 0);
+const extraPrincipalPayment2 = paymentRecordsForMonth.reduce((sum, entry) =&gt; sum + entry.additionalPrincipal, 0);
+
+// Total additional principal for this month
+let totalAdditionalPrincipal = additionalPrincipal + extraPrincipalPayment + extraPrincipalPayment2;</pre>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/Pamartinez/loan-calculator" target="_blank" rel="noopener">Source on GitHub ↗</a>
+          <a class="button button-secondary" href=".././#projects">All projects</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-soft cta">
+      <div class="container">
+        <h2>Run a scenario</h2>
+        <p class="lead">Enter a loan in the live demo and add an extra payment to see how much it saves.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://pamartinez.github.io/loan-calculator/" target="_blank" rel="noopener">Live demo ↗</a>
+          <a class="button button-secondary" href=".././#projects">All projects</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <site-footer root="../"></site-footer>
+</body>
+</html>
