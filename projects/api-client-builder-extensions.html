@@ -28,7 +28,6 @@
         </div>
         <div class="hero-actions">
           <a class="button button-primary" href="https://www.nuget.org/packages/HttpClient.API.Extensions" target="_blank" rel="noopener">View on NuGet ↗</a>
-          <a class="button button-secondary" href="https://github.com/Pamartinez/HttpClient.API.Extensions" target="_blank" rel="noopener">Source on GitHub ↗</a>
         </div>
       </div>
     </section>
@@ -116,7 +115,7 @@ services.AddApiClientMetrics();</pre>
           <p class="eyebrow">Settings</p>
           <h2>What each setting does</h2>
           <p>Each object turns its strategy on; a missing object leaves it off. The pipeline runs outermost first: retry, circuit breaker, concurrency limiter, per-try timeout.</p>
-          <p>Upgrading from 1.x? Version 2.0 replaces the <code>ClientPolicy</code> section with <code>Resilience</code>. See <a href="https://github.com/Pamartinez/HttpClient.API.Extensions#breaking-changes-from-1x" target="_blank" rel="noopener">Breaking changes from 1.x</a>.</p>
+          <p>Upgrading from 1.x? Version 2.0 replaces the <code>ClientPolicy</code> section with <code>Resilience</code>. See Breaking changes from 1.x.</p>
         </div>
         <div class="table-wrap">
           <table>
@@ -208,12 +207,12 @@ services.AddApiClientMetrics();</pre>
           <table>
             <thead><tr><th>Where</th><th>What it does</th></tr></thead>
             <tbody>
-              <tr><td><a href="https://github.com/Pamartinez/HttpClient.API.Extensions/blob/main/src/HttpClient.API.Extensions/IServiceCollectionExtensions.cs" target="_blank" rel="noopener"><code>IServiceCollectionExtensions.cs</code></a></td><td>Entry points: <code>AddApiClientDefaults</code> and <code>AddApiClient&lt;TClient, TImplementation&gt;</code>.</td></tr>
-              <tr><td><a href="https://github.com/Pamartinez/HttpClient.API.Extensions/blob/main/src/HttpClient.API.Extensions/IHttpClientBuilderExtensions.cs" target="_blank" rel="noopener"><code>IHttpClientBuilderExtensions.cs</code></a></td><td>The same registration on an existing <code>IHttpClientBuilder</code>, plus <code>AddResponseLogging</code>.</td></tr>
-              <tr><td><a href="https://github.com/Pamartinez/HttpClient.API.Extensions/blob/main/src/HttpClient.API.Extensions/ClientOptions.cs" target="_blank" rel="noopener"><code>ClientOptions.cs</code></a></td><td>The <code>Client</code> settings section: base URL and timeout.</td></tr>
-              <tr><td><a href="https://github.com/Pamartinez/HttpClient.API.Extensions/tree/main/src/HttpClient.API.Extensions/Resilience/" target="_blank" rel="noopener"><code>Resilience/</code></a></td><td><code>ResilienceOptions</code> with one Polly options object per strategy, and the policy event handlers.</td></tr>
-              <tr><td><a href="https://github.com/Pamartinez/HttpClient.API.Extensions/tree/main/src/HttpClient.API.Extensions/Metrics/" target="_blank" rel="noopener"><code>Metrics/</code></a></td><td>Opt-in metrics through <code>System.Diagnostics.Metrics</code>.</td></tr>
-              <tr><td><a href="https://github.com/Pamartinez/HttpClient.API.Extensions/blob/main/src/HttpClient.API.Extensions/ResponseLoggingHandler.cs" target="_blank" rel="noopener"><code>ResponseLoggingHandler.cs</code></a></td><td>Delegating handler that logs responses.</td></tr>
+              <tr><td><code>IServiceCollectionExtensions.cs</code></td><td>Entry points: <code>AddApiClientDefaults</code> and <code>AddApiClient&lt;TClient, TImplementation&gt;</code>.</td></tr>
+              <tr><td><code>IHttpClientBuilderExtensions.cs</code></td><td>The same registration on an existing <code>IHttpClientBuilder</code>, plus <code>AddResponseLogging</code>.</td></tr>
+              <tr><td><code>ClientOptions.cs</code></td><td>The <code>Client</code> settings section: base URL and timeout.</td></tr>
+              <tr><td><code>Resilience/</code></td><td><code>ResilienceOptions</code> with one Polly options object per strategy, and the policy event handlers.</td></tr>
+              <tr><td><code>Metrics/</code></td><td>Opt-in metrics through <code>System.Diagnostics.Metrics</code>.</td></tr>
+              <tr><td><code>ResponseLoggingHandler.cs</code></td><td>Delegating handler that logs responses.</td></tr>
             </tbody>
           </table>
         </div>
@@ -258,22 +257,11 @@ services.AddApiClientMetrics();</pre>
           </div>
         </div>
         <div class="hero-actions">
-          <a class="button button-primary" href="https://github.com/Pamartinez/HttpClient.API.Extensions" target="_blank" rel="noopener">Source on GitHub ↗</a>
           <a class="button button-secondary" href=".././#projects">All projects</a>
         </div>
       </div>
     </section>
 
-    <section class="section-soft cta">
-      <div class="container">
-        <h2>Full documentation on GitHub</h2>
-        <p class="lead">Shared settings, metrics, response logging, the circuit breaker toggle, every option and the 1.x migration are covered in the README.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="https://github.com/Pamartinez/HttpClient.API.Extensions#readme" target="_blank" rel="noopener">Read the docs ↗</a>
-          <a class="button button-secondary" href=".././#projects">All projects</a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <site-footer root="../"></site-footer>
