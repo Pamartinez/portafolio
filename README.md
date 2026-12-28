@@ -1,6 +1,6 @@
 # portafolio
 
-Personal site of Pablo Martinez, a senior .NET developer and technical lead.
+Personal site of Pablo Martinez, a senior .NET developer.
 
 Live site: https://pamartinez.github.io/portafolio/
 
