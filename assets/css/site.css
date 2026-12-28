@@ -166,6 +166,10 @@ section { padding: 5rem 0; }
 .card h3 { margin: 0; overflow-wrap: anywhere; font-size: 1.05rem; }
 .card p { color: var(--text-soft); font-size: .95rem; margin: 0; flex: 1; }
 .card .more { font-size: .9rem; font-weight: 600; color: var(--accent); transition: transform .2s ease; }
+.card { position: relative; }
+.card .more::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.card-links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .9rem; font-weight: 600; }
+.card-links a:not(.more) { position: relative; z-index: 1; }
 .card:hover .more { transform: translateX(4px); }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
 .tags li {
